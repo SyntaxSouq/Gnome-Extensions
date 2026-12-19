@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/preview.png" alt="Mockup of the TraceZero and ShadowShift dropdown menus (synthetic data)" width="820">
+  <img src="assets/demo.gif" alt="Mockup of the TraceZero and ShadowShift dropdown menus (synthetic data)" width="820">
   <br/><sub>Mockup drawn by <code>scripts/make_assets.py</code> from the menu layout in <code>extension.js</code> — synthetic data, not a live screenshot.</sub>
 </p>
 

@@ -16,10 +16,12 @@ Outputs:
 
 from __future__ import annotations
 
+import io
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 import cairosvg
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -97,10 +99,32 @@ def _menu(x: int, y: int, width: int, title: str, rows: list) -> tuple[str, int]
     return "\n".join(parts), height
 
 
-def preview_svg() -> str:
+def preview_svg(ready: bool = True) -> str:
     width, height = 1200, 480
-    tz, _ = _menu(40, 74, 560, "TraceZero", TRACEZERO_MENU)
-    ss, _ = _menu(640, 74, 520, "ShadowShift", SHADOWSHIFT_MENU)
+    trace_rows = (
+        TRACEZERO_MENU
+        if ready
+        else [
+            ("No scan yet", "#ffffff"),
+            None,
+            ("Run scan", "#ffffff"),
+            None,
+            ("Settings", "#ffffff"),
+        ]
+    )
+    shadow_rows = (
+        SHADOWSHIFT_MENU
+        if ready
+        else [
+            ("Checking Tor…", "#ffffff"),
+            None,
+            ("New identity", "#ffffff"),
+            None,
+            ("Settings", "#ffffff"),
+        ]
+    )
+    tz, _ = _menu(40, 74, 560, "TraceZero", trace_rows)
+    ss, _ = _menu(640, 74, 520, "ShadowShift", shadow_rows)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">
   <rect width="{width}" height="{height}" fill="#1d1d20"/>
   <rect width="{width}" height="44" fill="#000000"/>
@@ -120,11 +144,30 @@ def preview_svg() -> str:
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "logo.svg").write_text(LOGO_SVG)
-    cairosvg.svg2png(bytestring=LOGO_SVG.encode(), write_to=str(ASSETS / "logo.png"),
-                     output_width=256)
-    cairosvg.svg2png(bytestring=preview_svg().encode(), write_to=str(ASSETS / "preview.png"),
-                     output_width=1200)
-    print(f"wrote {ASSETS / 'logo.svg'}, logo.png, preview.png")
+    cairosvg.svg2png(
+        bytestring=LOGO_SVG.encode(),
+        write_to=str(ASSETS / "logo.png"),
+        output_width=256,
+    )
+    cairosvg.svg2png(
+        bytestring=preview_svg().encode(),
+        write_to=str(ASSETS / "preview.png"),
+        output_width=1200,
+    )
+    frames = [
+        Image.open(io.BytesIO(cairosvg.svg2png(bytestring=preview_svg(ready).encode())))
+        .convert("RGB")
+        .quantize(colors=96)
+        for ready in (False, True)
+    ]
+    frames[0].save(
+        ASSETS / "demo.gif",
+        save_all=True,
+        append_images=frames[1:],
+        duration=[1200, 5000],
+        loop=0,
+    )
+    print(f"wrote {ASSETS / 'logo.svg'}, logo.png, preview.png, demo.gif")
 
 
 if __name__ == "__main__":
