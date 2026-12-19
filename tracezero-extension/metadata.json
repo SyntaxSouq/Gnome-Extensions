@@ -1,0 +1,15 @@
+{
+  "uuid": "tracezero@syntaxsouq.github.io",
+  "name": "TraceZero",
+  "description": "Privacy-posture monitor for the TraceZero command line tool. Runs a scan on demand, then shows the worst severity, exit IP and per-probe results in the top panel or Quick Settings.\n\nRequires the tracezero-cli Python package (tracezero 0.1.2 or newer), installed separately with pipx or pip. No telemetry: scans are run locally by TraceZero.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "url": "https://github.com/SyntaxSouq/tracezero",
+  "settings-schema": "org.gnome.shell.extensions.tracezero"
+}

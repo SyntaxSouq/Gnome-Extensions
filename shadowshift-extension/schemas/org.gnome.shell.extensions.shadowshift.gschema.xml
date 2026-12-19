@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.shadowshift" path="/org/gnome/shell/extensions/shadowshift/">
+    <key name="control-host" type="s">
+      <default>'127.0.0.1'</default>
+      <summary>Tor control host</summary>
+      <description>Host where the Tor ControlPort listens. Use 127.0.0.1 for a local Tor daemon, or unix:/path for a Tor ControlSocket. A closed local port falls back to /run/tor/control.</description>
+    </key>
+    <key name="control-port" type="i">
+      <default>9051</default>
+      <range min="1" max="65535"/>
+      <summary>Tor control port</summary>
+      <description>TCP port of the Tor ControlPort, as configured with ControlPort in torrc.</description>
+    </key>
+    <key name="cookie-path" type="s">
+      <default>''</default>
+      <summary>Tor control cookie path</summary>
+      <description>Path to the Tor control cookie. When empty, the path reported by Tor (PROTOCOLINFO) is used, then /run/tor, /var/run/tor and /var/lib/tor/control_auth_cookie are tried.</description>
+    </key>
+    <key name="auto-rotate" type="b">
+      <default>false</default>
+      <summary>Rotate Tor identity automatically</summary>
+      <description>Request a new Tor circuit on a timer while the extension is enabled.</description>
+    </key>
+    <key name="rotate-interval" type="i">
+      <default>10</default>
+      <range min="1" max="1440"/>
+      <summary>Automatic rotation interval</summary>
+      <description>Minutes between automatic SIGNAL NEWNYM requests.</description>
+    </key>
+  </schema>
+</schemalist>

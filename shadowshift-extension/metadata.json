@@ -1,0 +1,15 @@
+{
+  "uuid": "shadowshift@syntaxsouq.github.io",
+  "name": "ShadowShift",
+  "description": "Shows Tor status and traffic in the top panel and Quick Settings, and requests a new identity with SIGNAL NEWNYM over the Tor ControlPort.\n\nUses a pure GJS control client with cookie authentication and never runs privileged commands. Requires a local tor daemon and your user able to use its control port or socket (the debian-tor group on Debian and Ubuntu).",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "url": "https://github.com/SyntaxSouq/ShadowShift",
+  "settings-schema": "org.gnome.shell.extensions.shadowshift"
+}

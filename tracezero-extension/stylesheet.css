@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+.tracezero-icon {
+    color: #9a9996;
+}
+
+.tracezero-state-info {
+    color: #33d17a;
+}
+
+.tracezero-state-low {
+    color: #5bc0de;
+}
+
+.tracezero-state-medium {
+    color: #f6d32d;
+}
+
+.tracezero-state-high {
+    color: #ff7800;
+}
+
+.tracezero-state-critical {
+    color: #e01b24;
+}
+
+.tracezero-state-error {
+    color: #e01b24;
+}
+
+.tracezero-severity-medium {
+    color: #f6d32d;
+}
+
+.tracezero-severity-high {
+    color: #ff7800;
+}
+
+.tracezero-severity-critical {
+    color: #e01b24;
+}

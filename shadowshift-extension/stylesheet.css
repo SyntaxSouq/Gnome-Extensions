@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+.shadowshift-icon {
+    color: #9a9996;
+}
+
+.shadowshift-state-ok {
+    color: #33d17a;
+}
+
+.shadowshift-state-warn {
+    color: #f6d32d;
+}
+
+.shadowshift-state-error {
+    color: #e01b24;
+}
