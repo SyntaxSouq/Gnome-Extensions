@@ -1,4 +1,5 @@
 __pycache__/
+.ruff_cache/
 *.py[cod]
 *.shell-extension.zip
 schemas/gschemas.compiled

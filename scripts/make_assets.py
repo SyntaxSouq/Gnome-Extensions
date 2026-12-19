@@ -6,12 +6,13 @@ documentation ranges, so no real address ends up in the repository.
 
     python scripts/make_assets.py
 
-Requires: cairosvg.
+Requires: cairosvg and Pillow.
 
 Outputs:
   assets/logo.svg
   assets/logo.png
   assets/preview.png
+  assets/demo.gif
 """
 
 from __future__ import annotations
@@ -76,10 +77,14 @@ def _menu(x: int, y: int, width: int, title: str, rows: list) -> tuple[str, int]
     row_h, sep_h, pad = 34, 14, 14
     height = pad * 2 + 40 + sum(sep_h if r is None else row_h for r in rows)
     parts = [
-        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="18" '
-        'fill="#2e2e2e" stroke="#444" stroke-width="1.5"/>',
-        f'<text x="{x + 22}" y="{y + pad + 26}" font-family="{FONT}" font-size="19" '
-        f'font-weight="bold" fill="#ffffff">{escape(title)}</text>',
+        (
+            f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="18" '
+            'fill="#2e2e2e" stroke="#444" stroke-width="1.5"/>'
+        ),
+        (
+            f'<text x="{x + 22}" y="{y + pad + 26}" font-family="{FONT}" font-size="19" '
+            f'font-weight="bold" fill="#ffffff">{escape(title)}</text>'
+        ),
     ]
     cy = y + pad + 40
     for row in rows:
