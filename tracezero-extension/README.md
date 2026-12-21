@@ -1,6 +1,6 @@
 # TraceZero GNOME Shell Extension
 
-A top-panel indicator and Quick Settings tile for [TraceZero](https://github.com/SyntaxSouq/tracezero), the
+A top-panel indicator and Quick Settings tile for [TraceZero](https://github.com/SyntaxSouq/TraceZero), the
 privacy-posture validator CLI. Clicking **Run scan** invokes `tracezero scan`, reads the JSON report written to a
 temporary file, and displays the worst severity, exit IP, and per-probe results in the panel dropdown.
 

@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Your privacy stack, one click from the top panel.</strong><br/>
-  Run <a href="https://github.com/SyntaxSouq/tracezero">TraceZero</a> scans and control Tor for
+  Run <a href="https://github.com/SyntaxSouq/TraceZero">TraceZero</a> scans and control Tor for
   <a href="https://github.com/SyntaxSouq/ShadowShift">ShadowShift</a> from GNOME Shell 45–50.
 </p>
 
@@ -27,7 +27,7 @@
 ## TL;DR
 
 ```sh
-git clone https://github.com/SyntaxSouq/gnome-extensions.git && cd gnome-extensions
+git clone https://github.com/SyntaxSouq/Gnome-Extensions.git && cd gnome-extensions
 gnome-extensions pack --force --schema schemas/org.gnome.shell.extensions.tracezero.gschema.xml \
   --extra-source=lib --extra-source=LICENSE --out-dir /tmp tracezero-extension
 gnome-extensions install --force /tmp/tracezero@syntaxsouq.github.io.shell-extension.zip
@@ -122,8 +122,8 @@ These extensions are the **Automate** stage of a small defensive privacy stack �
 | Stage | Project | Role |
 |-------|---------|------|
 | Rotate | [ShadowShift](https://github.com/SyntaxSouq/ShadowShift) | Scheduled Tor circuit rotation |
-| **Automate** | **gnome-extensions** *(this repo)* · [CommitPrint Action](https://github.com/SyntaxSouq/commitprint) | Desktop control and CI audits |
-| Verify | [TraceZero](https://github.com/SyntaxSouq/tracezero) · [CommitPrint](https://github.com/SyntaxSouq/commitprint) · [Unvoice](https://github.com/SyntaxSouq/unvoice) | Network, git-metadata and writing-style linkability |
+| **Automate** | **gnome-extensions** *(this repo)* · [CommitPrint Action](https://github.com/SyntaxSouq/CommitPrint) | Desktop control and CI audits |
+| Verify | [TraceZero](https://github.com/SyntaxSouq/TraceZero) · [CommitPrint](https://github.com/SyntaxSouq/CommitPrint) · [Unvoice](https://github.com/SyntaxSouq/Unvoice) | Network, git-metadata and writing-style linkability |
 | Prevent | ClipSentry · TunnelGuard | *Roadmap* |
 
 ## Roadmap
