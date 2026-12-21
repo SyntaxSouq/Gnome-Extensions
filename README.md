@@ -27,7 +27,7 @@
 ## TL;DR
 
 ```sh
-git clone https://github.com/SyntaxSouq/Gnome-Extensions.git && cd gnome-extensions
+git clone https://github.com/SyntaxSouq/Gnome-Extensions.git && cd Gnome-Extensions
 gnome-extensions pack --force --schema schemas/org.gnome.shell.extensions.tracezero.gschema.xml \
   --extra-source=lib --extra-source=LICENSE --out-dir /tmp tracezero-extension
 gnome-extensions install --force /tmp/tracezero@syntaxsouq.github.io.shell-extension.zip
@@ -70,11 +70,30 @@ repository as shown above.
 
 ## Install
 
-Each extension's README covers requirements, local installation, usage and troubleshooting:
-[TraceZero](tracezero-extension/README.md) · [ShadowShift](shadowshift-extension/README.md). The short version, from
-this directory:
+Needs **GNOME Shell 45–50**, the `gnome-extensions` command (ships with `gnome-shell`),
+and — for the TraceZero tile — the `tracezero-cli` command. Each extension's own README has
+full requirements and troubleshooting: [TraceZero](tracezero-extension/README.md) ·
+[ShadowShift](shadowshift-extension/README.md). Beginner walkthrough:
+
+### Step 1 — Install prerequisites (once)
+
+Debian/Ubuntu:
 
 ```sh
+sudo apt update && sudo apt install -y gnome-shell pipx
+pipx install tracezero-cli                 # powers the TraceZero tile
+sudo apt install -y tor                    # only for the ShadowShift tile
+sudo usermod -aG debian-tor $USER          # then log out and back in once
+```
+
+Skip anything you already have. The ShadowShift tile needs a local Tor daemon your user
+can reach (the group step above, plus a fresh login).
+
+### Step 2 — Download and pack the extensions
+
+```sh
+git clone https://github.com/SyntaxSouq/Gnome-Extensions.git && cd Gnome-Extensions
+
 gnome-extensions pack --force \
   --schema schemas/org.gnome.shell.extensions.tracezero.gschema.xml \
   --extra-source=lib --extra-source=LICENSE \
@@ -88,15 +107,12 @@ gnome-extensions pack --force \
 gnome-extensions install --force /tmp/shadowshift@syntaxsouq.github.io.shell-extension.zip
 ```
 
-Then log out and back in on Wayland and enable the extensions:
+### Step 3 — Log out and back in (Wayland), then enable
 
 ```sh
 gnome-extensions enable tracezero@syntaxsouq.github.io
 gnome-extensions enable shadowshift@syntaxsouq.github.io
 ```
-
-Requirements in short: `pipx install tracezero-cli` for the TraceZero extension; a local `tor` daemon and membership
-of its group (`debian-tor` on Debian/Ubuntu) for the ShadowShift extension.
 
 ## Usage
 
